@@ -1,6 +1,6 @@
 .PHONY: clean
 
-%.sim: tb/%_tb.sv #src/*.sv
+%.sim: tb/%_tb.sv src/*.sv
 	iverilog -g2012 -o build/$@ $<
 	vvp build/$@
 	gtkwave build/$*.vcd
