@@ -1,4 +1,3 @@
-.PHONY: clean
 
 %.sim: tb/%_tb.sv src/*.sv
 	iverilog -g2012 -o build/$@ $<
