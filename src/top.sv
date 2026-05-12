@@ -1,8 +1,8 @@
-`include "src/sprite_buf_EX1.sv"
+//`include "src/sprite_buf_EX1.sv"
 
-// Exercise 2 files
-// `include "src/spiReceiver.sv"
-// `include "src/sprite_buf_Ex2.sv"
+
+`include "src/spiReceiver.sv"
+`include "src/sprite_buf_Ex2.sv"
 
 
 module top (
@@ -11,9 +11,9 @@ module top (
     // Comment these out for Exercise 1
     // Uncomment for Exercise 2
 
-    // input SPI_SCK,
-    // input SPI_MOSI,
-    // input SPI_CS,
+    input SPI_SCK,
+    input SPI_MOSI,
+    input SPI_CS,
 
     output LCD_CLK,
     output LCD_DEN,
@@ -51,23 +51,23 @@ module top (
     wire [15:0] pixel;
     wire [7:0]  read_address;
 
-    // Your working sprite orientation
+    // working sprite orientation
     assign read_address = {x_counter[3:0], y_counter[3:0]};
 
 
 
     // ex 1
   
-
+/*
     dp_buffer sprite_memory (
         .clk(CLK),
         .raddr(read_address),
         .rdata(pixel)
     );
 
-
+*/
     // ex 2
-    /*
+    
     wire [15:0] spi_rx_data;
     wire        spi_we;
 
@@ -98,7 +98,7 @@ module top (
         .wdata(spi_rx_data),
         .we(spi_we)
     );
-    */
+    
 
 
     reg [4:0] r_out;

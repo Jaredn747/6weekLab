@@ -3,8 +3,8 @@ module spiReceiver (
     input sck,
     input mosi,
     input cs,
-    output reg [15:0] data_out,
-    output reg data_ready
+    output reg [15:0] data_out = 16'd0,
+    output reg data_ready = 1'b0
 );
 
     reg [15:0] shift_reg = 16'd0;
